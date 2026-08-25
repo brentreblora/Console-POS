@@ -36,9 +36,11 @@ namespace Console_POS
             25
         };
 
+
         // Cart to hold selected items
         static string[] cartItems = new string[100];
         static decimal[] cartQuantities = new decimal[100];
+
 
         static void Main(string[] args)
         {
@@ -52,18 +54,21 @@ namespace Console_POS
                         // Add Item
                         AddItemToCart();
                         break;
+
                     case 2:
+                        RemoveItemFromCart();
                         // Remove Item
                         break;
 
                     case 3:
-                        // View Cart
                         ViewCart();
+                        // View Cart
                         break;
 
                     case 4:
                         // Checkout
                         break;
+
                     case 5:
                         // Exit
                         Console.WriteLine("Exiting the program. Goodbye!");
@@ -171,8 +176,39 @@ namespace Console_POS
             Console.WriteLine("-------------------------------");
             Console.WriteLine($" Total: P{total}");
             Console.ReadKey();
+
+        }
+
+        static void RemoveItemFromCart()
+        {
+            Console.Clear();
+            Console.WriteLine("-------------------------------");
+            Console.WriteLine("         REMOVE ITEM");
+            Console.WriteLine("-------------------------------");
+
+            for (int i = 0; i < cartItems.Length; i++)
+            {
+                if (!string.IsNullOrEmpty(cartItems[i]))
+                    Console.WriteLine($" [{i + 1}] {cartItems[i],-15} x{cartQuantities[i],-5}");
+            }
+
+            Console.WriteLine("-------------------------------");
+
+            Console.Write("Choose item to remove: ");
+            int choice;
+
+            if (!int.TryParse(Console.ReadLine(), out choice) || choice < 1 || choice > cartItems.Length || string.IsNullOrEmpty(cartItems[choice - 1]))
+            {
+                Console.WriteLine("Invalid choice. Please try again.");
+                return;
+            }
+
+            cartItems[choice - 1] = null;
+            cartQuantities[choice - 1] = 0;
+            Console.WriteLine("Item removed from the cart.");
         }
 
 
     }
+
 }
